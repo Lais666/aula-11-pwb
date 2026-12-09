@@ -188,7 +188,7 @@
   })();
 
   (() => {
-    const R = [["Cadastrei o livro \"Duna\" e deu tudo certo.", "201", "<b>201 Created</b>: algo novo foi criado."], ["Tentei cadastrar \"Divergente\", que já existe.", "400", "<b>400</b>: o pedido tem problema (livro repetido)."], ["Fiz GET /livros e veio a lista.", "200", "<b>200 OK</b>: deu certo, mas nada foi criado."], ["Mandei o JSON sem uma vírgula.", "400", "<b>400</b>: o JSON veio quebrado."]];
+    const R = [["Cadastrei o livro \"Duna\" e deu tudo certo.", "201", "<b>201 Created</b>: algo novo foi criado."], ["Tentei cadastrar \"Divergente\", que já existe.", "400", "<b>400</b>: o pedido tem problema (livro repetido)."], ["Fiz GET /livro e veio a lista.", "200", "<b>200 OK</b>: deu certo, mas nada foi criado."], ["Mandei o JSON sem uma vírgula.", "400", "<b>400</b>: o JSON veio quebrado."]];
     let i = 0, ac = 0, errou = false, trava = false;
     const bts = document.querySelectorAll("#status .ops button");
     const mostra = () => {
