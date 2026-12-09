@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 10 — API · POST | Programação Web Back-end</title>
+<link rel="stylesheet" href="deck/deck.css?v=2">
+<link rel="stylesheet" href="deck/comum.css?v=1">
+<link rel="stylesheet" href="deck/crud.css?v=1">
+<link rel="stylesheet" href="deck/api.css?v=1">
+<style>
+  #fluxo .nos { left:96px; top:270px; width:1408px; display:grid; grid-template-columns:repeat(var(--n),1fr); gap:14px }
+  .no { background:var(--branco); border-radius:18px; box-shadow:var(--sombra); padding:16px 12px; text-align:center; min-height:190px; box-sizing:border-box; transition:.35s var(--mola); opacity:.35 }
+  .no .em { font-size:46px } .no b { display:block; font:800 20px/1.25 var(--txt); margin:8px 0 6px } .no code { font:700 16px var(--mono); color:var(--acento) }
+  .no.vi { opacity:1 } .no.at { opacity:1; transform:translateY(-12px) scale(1.05); outline:4px solid var(--acento) }
+  #fluxo .trilho { left:96px; top:490px; width:1408px; height:10px; background:var(--linha); border-radius:5px }
+  #fluxo .trilho b { position:absolute; left:0; top:0; height:100%; width:0; background:var(--acento); border-radius:5px; transition:width .5s var(--ease) }
+  #fluxo .ex { left:96px; top:540px; width:1408px; min-height:150px; background:var(--tinta); color:#fff; border-radius:22px; padding:24px 32px; box-sizing:border-box; font:500 28px/1.45 var(--txt) }
+  #fluxo .ex b { color:#FFC978 } #fluxo .ex code { font:700 24px var(--mono); color:#9FE3A8 }
+  #fluxo .bt { left:96px; top:730px; display:flex; gap:12px }
+  #comp .cx2 { left:96px; top:270px; width:1408px; display:grid; grid-template-columns:1fr 1fr; gap:24px }
+  .fb { background:var(--branco); border-radius:22px; box-shadow:var(--sombra); padding:24px; box-sizing:border-box }
+  .fb h3 { font:400 40px/1 var(--tit); margin:0 0 8px; color:var(--c) } .fb p { font:500 22px/1.4 var(--txt); margin:0 0 12px }
+  .fb pre { margin:0; background:#1E1F22; color:#E8E8E8; border-radius:14px; padding:16px; font:600 17px/1.5 var(--mono); white-space:pre-wrap; min-height:300px }
+  #comp .bt { left:96px; top:790px }
+  #pratica .passos { left:96px; top:280px; width:840px; display:grid; gap:12px }
+  #pratica .passos .item { padding:12px 20px } #pratica .passos .item .bola { width:50px; height:50px; font-size:24px }
+  #pratica .foto { left:980px; top:280px; width:524px; height:393px }
+  /* JSON vivo */
+  #vivo .ta { left:96px; top:280px; width:640px; height:420px; font:600 24px/1.5 var(--mono); border:3px solid var(--linha); border-radius:20px; padding:20px; box-sizing:border-box; resize:none; outline:none; background:#fff; box-shadow:var(--sombra) }
+  #vivo .ta.ruim { border-color:var(--acento) }
+  #vivo .out { left:780px; top:280px; width:724px; min-height:420px; background:#1E1F22; color:#E8E8E8; border-radius:20px; padding:22px; box-sizing:border-box; font:600 22px/1.6 var(--mono); white-space:pre-wrap }
+  #vivo .out .g { color:#9FE3A8 } #vivo .out .r { color:#FF8A8F } #vivo .out .y { color:#FFC978 }
+  #vivo .bts { left:96px; top:730px; display:flex; gap:12px }
+  /* Status */
+  #status .cena { left:96px; top:290px; width:1408px; min-height:150px; background:var(--branco); border-radius:22px; box-shadow:var(--sombra); padding:26px 32px; box-sizing:border-box; font:600 32px/1.4 var(--txt) }
+  #status .cena small { display:block; font:700 18px var(--mono); color:var(--tinta2); margin-bottom:8px }
+  #status .ops { left:96px; top:480px; width:1408px; display:grid; grid-template-columns:repeat(4,1fr); gap:16px }
+  #status .ops button { all:unset; cursor:pointer; text-align:center; padding:22px 0; border-radius:18px; font:800 34px var(--mono); background:var(--branco); box-shadow:var(--sombra); border:4px solid transparent; transition:.2s var(--mola) }
+  #status .ops button small { display:block; font:700 17px var(--txt); color:var(--tinta2) }
+  #status .ops button:hover { transform:translateY(-4px) } #status .ops button.x { border-color:var(--acento); opacity:.5 } #status .ops button.ok { border-color:#128A4A; background:#E3F5EA }
+  #status .fb2 { left:96px; top:640px; width:1408px; font:600 28px/1.4 var(--txt) }
+  /* PUT montador */
+  #monta .esc { left:96px; top:280px; display:flex; gap:12px }
+  #monta .esc .btn.on { outline:4px solid var(--tinta); outline-offset:3px }
+  #monta .campos { left:96px; top:380px; width:600px; display:grid; gap:12px; background:var(--branco); border-radius:20px; padding:22px; box-sizing:border-box; box-shadow:var(--sombra) }
+  #monta .campos label { font:700 18px var(--txt) } #monta .campos input { font:600 22px var(--txt); padding:8px 12px; border:2px solid var(--linha); border-radius:10px; outline:none }
+  #monta .req { left:740px; top:280px; width:764px; min-height:480px; background:#1E1F22; color:#E8E8E8; border-radius:20px; padding:24px; box-sizing:border-box; font:600 22px/1.6 var(--mono); white-space:pre-wrap }
+  #monta .req .m { color:#8FD3FF; font-weight:800 } #monta .req .u { background:#FFC978; color:#1E1F22; border-radius:6px; padding:0 6px } #monta .req .g { color:#9FE3A8 }
+  #crudok .grade4 { left:96px; top:300px; width:1408px }
+  #crudok .card code { font:800 22px var(--mono); color:var(--acento) }
+</style>
+</head>
+<body data-titulo="Programação Web Back-end · Aula 10" data-tema="papel">
+<div id="stage">
+
+  <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
+    <img class="bg-img" src="img/capa.png" alt="" onerror="this.remove()">
+    <div class="veu"></div>
+    <div class="olho en" style="--d:100">// AULA 10 · API · POST</div>
+    <h1 class="mega"><span class="en" style="--d:200" data-scr>CADASTRANDO</span><span class="en destaque" style="--d:380">PELA API</span></h1>
+    <p class="sub en" style="--d:600">O Postman manda um <b>JSON</b> e o Flask grava no <b>Firebird</b>.</p>
+    <div class="term en term-cursor" style="--d:800">&gt; prof.ª Lais Ribeiro Sinatra · DEV CODE</div>
+  </section>
+
+  <section class="slide quizslide" id="revisao" data-nome="Lembra da aula 09?">
+    <span class="qtag en">// LEMBRA DA AULA 09?</span>
+    <div class="qpergunta en" style="--d:100">Na aula 9, qual função devolve<br>os livros em <span class="destaque">JSON</span>?</div>
+    <div class="quiz en" style="--d:250" data-certa="1" data-explica="#revisaoE"><button class="op"><span class="l">A</span>render_template()</button><button class="op"><span class="l">B</span>jsonify()</button><button class="op"><span class="l">C</span>fetchall()</button></div>
+    <div class="explica" id="revisaoE">Isso! Hoje o <b>jsonify</b> responde a um <b>cadastro</b>: o C do CRUD pela API. ➕</div>
+  </section>
+
+  <section class="slide" id="roteiro" data-nome="Roteiro">
+    <header class="cab"><span class="cod">// 03 · roteiro</span><h2 class="tit enx">O plano de hoje</h2></header>
+    <div class="grade4" style="left:96px;top:320px;width:1408px"><div class="card canto pop" style="--d:100"><div class="icw" data-ic="seta"></div><h3>POST</h3><p>Mandar dados.</p></div><div class="card canto pop" style="--d:250"><div class="icw" data-ic="codigo"></div><h3>JSON no body</h3><p>request.get_json()</p></div><div class="card canto pop" style="--d:400"><div class="icw" data-ic="banco"></div><h3>INSERT</h3><p>Com commit!</p></div><div class="card canto pop" style="--d:550"><div class="icw" data-ic="ok"></div><h3>201 / 400</h3><p>Criado ou erro.</p></div></div>
+    <div class="chip en" style="position:absolute;left:96px;top:760px;--d:700">⌨️ código completo digitado · 🎮 jogo do status · 🧪 Postman simulado com o banco</div>
+  </section>
+
+  <section class="slide" id="fluxo" data-nome="O caminho">
+    <header class="cab"><span class="cod">// 04 · o caminho</span><h2 class="tit enx">Do Postman até o INSERT</h2></header>
+    <div class="nos" style="--n:5"><div class="no"><div class="em">📮</div><b>Postman envia</b><code>POST /livros</code></div><div class="no"><div class="em">📥</div><b>Flask lê o JSON</b><code>request.get_json()</code></div><div class="no"><div class="em">🔎</div><b>Já existe?</b><code>SELECT 1 … TITULO</code></div><div class="no"><div class="em">🗄️</div><b>Grava</b><code>INSERT + commit</code></div><div class="no"><div class="em">✅</div><b>Responde</b><code>jsonify(...), 201</code></div></div>
+    <div class="trilho"><b id="fT"></b></div>
+    <div class="ex" id="fE"></div>
+    <div class="bt" data-sem-clique><button class="btn sec" id="fA">◀</button><button class="btn" id="fB">▶ próximo passo</button></div>
+  </section>
+
+  <section class="slide" id="comp" data-nome="Site × API">
+    <header class="cab"><span class="cod">// 05 · request.form × request.get_json()</span><h2 class="tit enx">O mesmo cadastro, dois jeitos</h2></header>
+    <div class="cx2" data-sem-clique>
+      <div class="fb" style="--c:#2F6FB5"><h3>🌐 Site (aula 6)</h3><p>Os dados vêm de um <b>formulário HTML</b>.</p><pre id="cA"></pre></div>
+      <div class="fb" style="--c:#D7141D"><h3>🔌 API (hoje)</h3><p>Os dados vêm em <b>JSON</b>, no body.</p><pre id="cB"></pre></div>
+    </div>
+    <div class="bt" data-sem-clique><button class="btn" id="cGo">▶ cadastrar o livro "Duna"</button></div>
+  </section>
+
+  <section class="slide dg" id="cod" data-nome="main.py · POST" data-ed="🐍 main.py · POST">
+    <header class="cab"><span class="cod">// 06 · main.py</span><h2 class="tit enx">A rota criar_livro completa</h2></header>
+  </section>
+
+  <section class="slide" id="vivo" data-nome="JSON vivo">
+    <header class="cab"><span class="cod">// 07 · request.get_json()</span><h2 class="tit enx">Digite o JSON e veja o Python ler</h2></header>
+    <textarea class="ta" id="vT" spellcheck="false" data-sem-clique></textarea>
+    <pre class="out" id="vO"></pre>
+    <div class="bts" data-sem-clique><button class="btn sec" id="vQ">💥 esquecer uma vírgula</button><button class="btn sec" id="vR">↺ JSON certo</button></div>
+  </section>
+
+  <section class="slide liso" id="impacto" data-nome="Impacto" data-sem-hud>
+    <h1 class="mega"><span class="en">201</span> <span class="en destaque" style="--d:200">= CRIADO</span><br><span class="en" style="--d:400">400 = algo errado no pedido.</span></h1>
+    <p class="sub en" style="--d:700">O número no fim do <b>return</b> conta para o sistema o que aconteceu. 🔢</p>
+  </section>
+
+  <section class="slide" id="status" data-nome="Jogo do status">
+    <header class="cab"><span class="cod">// 09 · jogo do status</span><h2 class="tit enx">Qual código a API devolve?</h2></header>
+    <div class="cena" id="stC"></div>
+    <div class="ops" data-sem-clique><button data-s="200">200<small>OK</small></button><button data-s="201">201<small>Created</small></button><button data-s="400">400<small>Bad Request</small></button><button data-s="404">404<small>Not Found</small></button></div>
+    <div class="fb2" id="stF"></div>
+  </section>
+
+  <section class="slide quizslide" id="quiz2" data-nome="Quiz">
+    <span class="qtag en">// QUIZ</span>
+    <div class="qpergunta en" style="--d:100">No Postman, onde vai o livro<br>que queremos <span class="destaque">cadastrar</span>?</div>
+    <div class="quiz en" style="--d:250" data-certa="1" data-explica="#quiz2E"><button class="op"><span class="l">A</span>Na URL: /livros/Duna</button><button class="op"><span class="l">B</span>No Body, em JSON</button><button class="op"><span class="l">C</span>No nome da rota</button></div>
+    <div class="explica" id="quiz2E">Isso! <b>Body → raw → JSON</b>. A URL fica só <code>/livros</code>. 📮</div>
+  </section>
+
+  <section class="slide" id="sim" data-nome="Postman">
+    <header class="cab"><span class="cod">// 11 · testando a API</span><h2 class="tit enx">Cadastre um livro pelo Postman</h2></header>
+  </section>
+
+
+  <section class="slide" id="pratica" data-nome="Mão na massa">
+    <header class="cab"><span class="cod">// mão na massa</span><h2 class="tit enx">Na sua API da biblioteca</h2></header>
+    <div class="passos">
+      <div class="item" data-s="1"><div class="bola" style="background:#FBE4E5">1</div><div><b>main.py</b><span>A rota <code>criar_livro()</code> com <code>methods=['POST']</code>.</span></div></div>
+      <div class="item" data-s="2"><div class="bola" style="background:#E0F3F4">2</div><div><b>Postman</b><span>Método <b>POST</b>, URL <code>http://127.0.0.1:5000/livros</code>.</span></div></div>
+      <div class="item" data-s="3"><div class="bola" style="background:#FFF1DC">3</div><div><b>Body</b><span><b>raw → JSON</b>: <code>{"titulo": "Duna", "autor": "Frank Herbert", "ano_publicacao": 1965}</code></span></div></div>
+      <div class="item" data-s="4"><div class="bola" style="background:#EEE">4</div><div><b>Teste</b><span>Envie 2 vezes: a 1ª dá <b>201</b>, a 2ª dá <b>400</b>?</span></div></div>
+      <div class="item" data-s="5"><div class="bola" style="background:#E3F5EA">⭐</div><div><b>Desafio</b><span>Se faltar o título, devolva <code>{"error": "Título obrigatório"}, 400</code>.</span></div></div>
+    </div>
+    <figure class="foto zoom" style="margin:0;--d:200"><img src="img/extra.png" alt="" onerror="this.parentElement.classList.add('fallback');this.remove()"></figure>
+  </section>
+
+  <section class="slide" id="final" data-nome="Quiz final">
+    <span class="qtag">// QUIZ FINAL · <span id="fN">1</span>/5</span>
+    <div class="barra-prog"><i id="fBar"></i></div>
+    <div class="qpergunta" id="fP"></div>
+    <div class="quiz" id="fQ" data-sem-clique></div>
+    <div class="rodape" data-sem-clique><div class="pts">Pontos: <b id="fPts">0</b></div><button class="btn sec" id="fProx" style="visibility:hidden">Próxima →</button></div>
+    <div class="resultado" id="fRes"><div class="mega destaque" id="fNota">5/5</div><p id="fMsg"></p><button class="btn" id="fDe" data-sem-clique>↺ Jogar de novo</button></div>
+  </section>
+
+  <section class="slide liso" id="fim" data-nome="Fim" data-sem-hud>
+    <h1 class="mega"><span class="en">Sua API</span><br><span class="en destaque" style="--d:200" data-digita="já cadastra livros!" data-atraso="600"></span></h1>
+    <p class="sub en" style="--d:900">Próxima aula: <b>PUT</b> — editar livros pela API. ✏️</p>
+  </section>
+
+</div>
+<script src="deck/crud.js?v=1"></script>
+<script src="deck/api.js?v=1"></script>
+<script src="deck/apicod.js?v=1"></script>
+<script>document.querySelectorAll("[data-ed]").forEach(s => s.insertAdjacentHTML("beforeend", editor(s.dataset.ed)));</script>
+<script src="deck/deck.js?v=2"></script>
+<script src="deck/comum.js?v=1"></script>
+<script>
+  digita("cod", "py", [...C3, [RUN, "Ligar", "<code>app.run</code> sempre no final. Pronto! 🎉"]], junta(C1sem, C2));
+
+  (() => {
+    const E = ["No Postman: método <b>POST</b>, URL <code>/livros</code> e o livro no <b>Body</b> em JSON.", "A rota <code>criar_livro()</code> lê o corpo com <code>request.get_json()</code>.", "Confere se o título já está no banco. Se estiver: <code>400</code> \"Livro já cadastrado\".", "<code>INSERT INTO livros</code> e <code>con.commit()</code>. 💾", "Devolve JSON com a mensagem e o código <b>201 Created</b>."];
+    const nos = document.querySelectorAll("#fluxo .no"); let i = -1;
+    const mostra = () => {
+      nos.forEach((n, k) => { n.classList.toggle("vi", k <= i); n.classList.toggle("at", k === i); });
+      $("fT").style.width = i < 0 ? "0" : ((i + 1) / nos.length * 100) + "%";
+      $("fE").innerHTML = i < 0 ? "Clique em <b>▶ próximo passo</b> para seguir o caminho. 🚶" : `<b>${i + 1}.</b> ${E[i]}`;
+      $("fB").textContent = i >= nos.length - 1 ? "↺ de novo" : "▶ próximo passo";
+      if (i === nos.length - 1) confete(...centro(nos[i]));
+    };
+    $("fB").onclick = e => { e.stopPropagation(); i = i >= nos.length - 1 ? -1 : i + 1; mostra(); };
+    $("fA").onclick = e => { e.stopPropagation(); if (i > -1) { i--; mostra(); } };
+    Deck.on("fluxo", { entra() { i = -1; mostra(); } });
+  })();
+
+  (() => {
+    const A = "POST /criar   (form do novo.html)\n\ntitulo = request.form['titulo']\n\n...INSERT + commit...\n\nflash('Livro cadastrado com sucesso!')\nreturn redirect(url_for('index'))\n\n👀 a pessoa vê a lista de novo", B = "POST /livros   (Postman, body JSON)\n{\"titulo\": \"Duna\", ...}\n\ndata = request.get_json()\ntitulo = data.get('titulo')\n\n...INSERT + commit...\n\nreturn jsonify({...}), 201\n\n🤖 o sistema recebe JSON + 201";
+    const zera = () => { $("cA").textContent = "…"; $("cB").textContent = "…"; };
+    $("cGo").onclick = e => { e.stopPropagation(); $("cA").textContent = A; $("cB").textContent = B; [$("cA"), $("cB")].forEach((x, k) => x.animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: 400, delay: k * 250, fill: "backwards" })); confete(...centro($("cB"))); };
+    Deck.on("comp", { entra: zera });
+  })();
+
+  (() => {
+    const R = [["Cadastrei o livro \"Duna\" e deu tudo certo.", "201", "<b>201 Created</b>: algo novo foi criado."], ["Tentei cadastrar \"Divergente\", que já existe.", "400", "<b>400</b>: o pedido tem problema (livro repetido)."], ["Fiz GET /livros e veio a lista.", "200", "<b>200 OK</b>: deu certo, mas nada foi criado."], ["Mandei o JSON sem uma vírgula.", "400", "<b>400</b>: o JSON veio quebrado."]];
+    let i = 0, ac = 0, errou = false, trava = false;
+    const bts = document.querySelectorAll("#status .ops button");
+    const mostra = () => {
+      trava = false; errou = false; bts.forEach(b => b.className = "");
+      if (i >= R.length) { $("stC").innerHTML = `<small>resultado</small>🏆 ${ac}/${R.length} de primeira!`; $("stF").innerHTML = "Você já fala a língua dos status HTTP."; confete(...centro($("stC"))); return; }
+      $("stC").innerHTML = `<small>situação ${i + 1}/${R.length}</small>${R[i][0]}`; $("stF").innerHTML = "";
+    };
+    bts.forEach(b => b.onclick = e => {
+      e.stopPropagation(); if (trava || i >= R.length) return;
+      if (b.dataset.s === R[i][1]) { trava = true; if (!errou) ac++; b.className = "ok"; $("stF").innerHTML = "✅ " + R[i][2]; confete(...centro(b)); i++; setTimeout(mostra, 1800); }
+      else { errou = true; b.className = "x"; $("stF").innerHTML = "❌ Pense de novo: deu certo? criou algo? faltou algo? não achou?"; }
+    });
+    Deck.on("status", { entra() { i = 0; ac = 0; mostra(); } });
+  })();
+
+  (() => {
+    const OK = '{\n  "titulo": "Duna",\n  "autor": "Frank Herbert",\n  "ano_publicacao": 1965\n}';
+    const le = () => {
+      let d;
+      try { d = JSON.parse($("vT").value); } catch (e) { $("vT").classList.add("ruim"); $("vO").innerHTML = '<span class="r">💥 request.get_json() não conseguiu ler!</span>\n\nO JSON está quebrado. Confira:\n• aspas <b>duplas</b> nos nomes e textos\n• <b>vírgula</b> entre os campos\n• chaves { } abrindo e fechando\n\nNa API real: <span class="r">400 Bad Request</span>'; return; }
+      $("vT").classList.remove("ruim");
+      const v = k => d[k] === undefined ? '<span class="r">None</span>  ← faltou!' : `<span class="g">${esc(JSON.stringify(d[k]))}</span>`;
+      $("vO").innerHTML = `<span class="y">data = request.get_json()</span>\n\ntitulo = data.get('titulo')\n  → ${v("titulo")}\nautor = data.get('autor')\n  → ${v("autor")}\nano_publicacao = data.get('ano_publicacao')\n  → ${v("ano_publicacao")}`;
+    };
+    $("vT").addEventListener("input", le);
+    $("vT").addEventListener("keydown", e => e.stopPropagation());
+    $("vQ").onclick = e => { e.stopPropagation(); $("vT").value = OK.replace('"Duna",', '"Duna"'); le(); };
+    $("vR").onclick = e => { e.stopPropagation(); $("vT").value = OK; le(); };
+    Deck.on("vivo", { entra() { $("vT").value = OK; le(); } });
+  })();
+  postman("sim", ["GET", "POST"], { inicio: 1 });
+  quizFinal([["Qual método HTTP cadastra um livro?", ["GET", "POST", "PUT", "DELETE"], 1], ["Como o Flask lê o JSON que chegou?", ["request.form", "request.get_json()", "render_template", "fetchall()"], 1], ["Qual status significa CRIADO?", ["200", "201", "400", "404"], 1], ["Livro já cadastrado devolve…", ["200", "201", "400", "500"], 2], ["Sem con.commit()…", ["o livro é salvo igual", "nada fica salvo", "dá 404", "o Postman trava"], 1]], "Perfeito! Você cadastra livros pela API 🏆");
+</script>
+</body>
+</html>
