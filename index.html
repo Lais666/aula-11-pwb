@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Aula 10 — API · POST | Programação Web Back-end</title>
+<title>Aula 11 — API · POST | Programação Web Back-end</title>
 <link rel="stylesheet" href="deck/deck.css?v=2">
 <link rel="stylesheet" href="deck/comum.css?v=1">
 <link rel="stylesheet" href="deck/crud.css?v=1">
@@ -52,23 +52,23 @@
   #crudok .card code { font:800 22px var(--mono); color:var(--acento) }
 </style>
 </head>
-<body data-titulo="Programação Web Back-end · Aula 10" data-tema="papel">
+<body data-titulo="Programação Web Back-end · Aula 11" data-tema="papel">
 <div id="stage">
 
   <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
     <img class="bg-img" src="img/capa.png" alt="" onerror="this.remove()">
     <div class="veu"></div>
-    <div class="olho en" style="--d:100">// AULA 10 · API · POST</div>
+    <div class="olho en" style="--d:100">// AULA 11 · API · POST</div>
     <h1 class="mega"><span class="en" style="--d:200" data-scr>CADASTRANDO</span><span class="en destaque" style="--d:380">PELA API</span></h1>
     <p class="sub en" style="--d:600">O Postman manda um <b>JSON</b> e o Flask grava no <b>Firebird</b>.</p>
     <div class="term en term-cursor" style="--d:800">&gt; prof.ª Lais Ribeiro Sinatra · DEV CODE</div>
   </section>
 
-  <section class="slide quizslide" id="revisao" data-nome="Lembra da aula 09?">
-    <span class="qtag en">// LEMBRA DA AULA 09?</span>
-    <div class="qpergunta en" style="--d:100">Na aula 9, qual função devolve<br>os livros em <span class="destaque">JSON</span>?</div>
-    <div class="quiz en" style="--d:250" data-certa="1" data-explica="#revisaoE"><button class="op"><span class="l">A</span>render_template()</button><button class="op"><span class="l">B</span>jsonify()</button><button class="op"><span class="l">C</span>fetchall()</button></div>
-    <div class="explica" id="revisaoE">Isso! Hoje o <b>jsonify</b> responde a um <b>cadastro</b>: o C do CRUD pela API. ➕</div>
+  <section class="slide quizslide" id="revisao" data-nome="Lembra da aula 10?">
+    <span class="qtag en">// LEMBRA DA AULA 10?</span>
+    <div class="qpergunta en" style="--d:100">Na aula 10 (MVC), em qual arquivo<br>ficam as <span class="destaque">rotas</span> da API?</div>
+    <div class="quiz en" style="--d:250" data-certa="2" data-explica="#revisaoE"><button class="op"><span class="l">A</span>config.py</button><button class="op"><span class="l">B</span>models.py</button><button class="op"><span class="l">C</span>view.py</button></div>
+    <div class="explica" id="revisaoE">Isso! Hoje a rota de <b>cadastro</b> entra no <b>view.py</b>. ➕</div>
   </section>
 
   <section class="slide" id="roteiro" data-nome="Roteiro">
@@ -94,8 +94,8 @@
     <div class="bt" data-sem-clique><button class="btn" id="cGo">▶ cadastrar o livro "Duna"</button></div>
   </section>
 
-  <section class="slide dg" id="cod" data-nome="main.py · POST" data-ed="🐍 main.py · POST">
-    <header class="cab"><span class="cod">// 06 · main.py</span><h2 class="tit enx">A rota criar_livro completa</h2></header>
+  <section class="slide dg" id="cod" data-nome="main.py · POST" data-ed="🛣️ view.py · POST">
+    <header class="cab"><span class="cod">// 06 · view.py</span><h2 class="tit enx">A rota criar_livro completa</h2></header>
   </section>
 
   <section class="slide" id="vivo" data-nome="JSON vivo">
@@ -132,7 +132,7 @@
   <section class="slide" id="pratica" data-nome="Mão na massa">
     <header class="cab"><span class="cod">// mão na massa</span><h2 class="tit enx">Na sua API da biblioteca</h2></header>
     <div class="passos">
-      <div class="item" data-s="1"><div class="bola" style="background:#FBE4E5">1</div><div><b>main.py</b><span>A rota <code>criar_livro()</code> com <code>methods=['POST']</code>.</span></div></div>
+      <div class="item" data-s="1"><div class="bola" style="background:#FBE4E5">1</div><div><b>view.py</b><span>A rota <code>criar_livro()</code> com <code>methods=['POST']</code>.</span></div></div>
       <div class="item" data-s="2"><div class="bola" style="background:#E0F3F4">2</div><div><b>Postman</b><span>Método <b>POST</b>, URL <code>http://127.0.0.1:5000/livros</code>.</span></div></div>
       <div class="item" data-s="3"><div class="bola" style="background:#FFF1DC">3</div><div><b>Body</b><span><b>raw → JSON</b>: <code>{"titulo": "Duna", "autor": "Frank Herbert", "ano_publicacao": 1965}</code></span></div></div>
       <div class="item" data-s="4"><div class="bola" style="background:#EEE">4</div><div><b>Teste</b><span>Envie 2 vezes: a 1ª dá <b>201</b>, a 2ª dá <b>400</b>?</span></div></div>
@@ -163,7 +163,7 @@
 <script src="deck/deck.js?v=2"></script>
 <script src="deck/comum.js?v=1"></script>
 <script>
-  digita("cod", "py", [...C3, [RUN, "Ligar", "<code>app.run</code> sempre no final. Pronto! 🎉"]], junta(C1sem, C2));
+  digita("cod", "py", C3, junta(V0));
 
   (() => {
     const E = ["No Postman: método <b>POST</b>, URL <code>/livros</code> e o livro no <b>Body</b> em JSON.", "A rota <code>criar_livro()</code> lê o corpo com <code>request.get_json()</code>.", "Confere se o título já está no banco. Se estiver: <code>400</code> \"Livro já cadastrado\".", "<code>INSERT INTO livros</code> e <code>con.commit()</code>. 💾", "Devolve JSON com a mensagem e o código <b>201 Created</b>."];
