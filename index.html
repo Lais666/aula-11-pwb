@@ -6,9 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Aula 11 — API · POST | Programação Web Back-end</title>
 <link rel="stylesheet" href="deck/deck.css?v=2">
-<link rel="stylesheet" href="deck/comum.css?v=1">
-<link rel="stylesheet" href="deck/crud.css?v=1">
-<link rel="stylesheet" href="deck/api.css?v=1">
+<link rel="stylesheet" href="deck/comum.css?v=2">
+<link rel="stylesheet" href="deck/crud.css?v=2">
+<link rel="stylesheet" href="deck/api.css?v=2">
+<link rel="stylesheet" href="deck/lab.css?v=2">
 <style>
   #fluxo .nos { left:96px; top:270px; width:1408px; display:grid; grid-template-columns:repeat(var(--n),1fr); gap:14px }
   .no { background:var(--branco); border-radius:18px; box-shadow:var(--sombra); padding:16px 12px; text-align:center; min-height:190px; box-sizing:border-box; transition:.35s var(--mola); opacity:.35 }
@@ -23,8 +24,9 @@
   .fb { background:var(--branco); border-radius:22px; box-shadow:var(--sombra); padding:24px; box-sizing:border-box }
   .fb h3 { font:400 40px/1 var(--tit); margin:0 0 8px; color:var(--c) } .fb p { font:500 22px/1.4 var(--txt); margin:0 0 12px }
   .fb pre { margin:0; background:#1E1F22; color:#E8E8E8; border-radius:14px; padding:16px; font:600 17px/1.5 var(--mono); white-space:pre-wrap; min-height:300px }
-  #comp .bt { left:96px; top:790px }
-  #pratica .passos { left:96px; top:280px; width:840px; display:grid; gap:12px }
+  #comp .bt { left:96px; top:735px }
+  #pratica .passos { left:96px; top:270px; width:840px; display:grid; gap:10px }
+  #pratica .passos .item span { font-size:20px; line-height:1.35 }
   #pratica .passos .item { padding:12px 20px } #pratica .passos .item .bola { width:50px; height:50px; font-size:24px }
   #pratica .foto { left:980px; top:280px; width:524px; height:393px }
   /* JSON vivo */
@@ -77,6 +79,11 @@
     <div class="chip en" style="position:absolute;left:96px;top:760px;--d:700">⌨️ código completo digitado · 🎮 jogo do status · 🧪 Postman simulado com o banco</div>
   </section>
 
+  <section class="slide" id="porque" data-nome="Por que?">
+    <header class="cab"><span class="cod">// 03b · antes do código</span><h2 class="tit enx">Cadastrar pela API é como mandar uma carta 📬</h2></header>
+    <div class="grade3" style="left:96px;top:300px;width:1408px"><div class="card canto" data-s="1"><div style="font-size:64px">✉️</div><h3>O envelope</h3><p>O <b>POST</b> é a carta. O endereço é a URL <code>/livros</code>.</p></div><div class="card canto" data-s="2"><div style="font-size:64px">📄</div><h3>O conteúdo</h3><p>Dentro vai o livro em <b>JSON</b>: título, autor e ano. É o <b>body</b>.</p></div><div class="card canto" data-s="3"><div style="font-size:64px">📮</div><h3>A resposta</h3><p>A API responde: <b>201</b> "chegou e guardei" ou <b>400</b> "esse livro já tinha".</p></div></div>
+    <div class="chip" data-s="4" style="position:absolute;left:96px;top:760px">👉 aperte → para ver cada parte</div>
+  </section>
   <section class="slide" id="fluxo" data-nome="O caminho">
     <header class="cab"><span class="cod">// 04 · o caminho</span><h2 class="tit enx">Do Postman até o INSERT</h2></header>
     <div class="nos" style="--n:5"><div class="no"><div class="em">📮</div><b>Postman envia</b><code>POST /livros</code></div><div class="no"><div class="em">📥</div><b>Flask lê o JSON</b><code>request.get_json()</code></div><div class="no"><div class="em">🔎</div><b>Já existe?</b><code>SELECT 1 … TITULO</code></div><div class="no"><div class="em">🗄️</div><b>Grava</b><code>INSERT + commit</code></div><div class="no"><div class="em">✅</div><b>Responde</b><code>jsonify(...), 201</code></div></div>
@@ -98,6 +105,15 @@
     <header class="cab"><span class="cod">// 06 · view.py</span><h2 class="tit enx">A rota criar_livro completa</h2></header>
   </section>
 
+  <section class="slide" id="lab" data-nome="Laboratório">
+    <header class="cab"><span class="cod">// 06b · laboratório · linha a linha</span><h2 class="tit enx">Veja o Flask rodar a rota</h2></header>
+  </section>
+  <section class="slide quizslide" id="quizm" data-nome="Pausa rápida">
+    <span class="qtag en">// PAUSA RÁPIDA</span>
+    <div class="qpergunta en" style="--d:100">No laboratório, por que o INSERT<br>do "Divergente" <span class="destaque">nem rodou</span>?</div>
+    <div class="quiz en" style="--d:250" data-certa="1" data-explica="#quizmE"><button class="op"><span class="l">A</span>Porque o banco travou</button><button class="op"><span class="l">B</span>Porque o return 400 parou a função antes</button><button class="op"><span class="l">C</span>Porque faltou o commit</button></div>
+    <div class="explica" id="quizmE">Isso! O <code>return</code> <b>encerra a função</b>. Tudo que está abaixo dele não roda. 🛑</div>
+  </section>
   <section class="slide" id="vivo" data-nome="JSON vivo">
     <header class="cab"><span class="cod">// 07 · request.get_json()</span><h2 class="tit enx">Digite o JSON e veja o Python ler</h2></header>
     <textarea class="ta" id="vT" spellcheck="false" data-sem-clique></textarea>
@@ -110,6 +126,9 @@
     <p class="sub en" style="--d:700">O número no fim do <b>return</b> conta para o sistema o que aconteceu. 🔢</p>
   </section>
 
+  <section class="slide" id="erros" data-nome="Erro de propósito">
+    <header class="cab"><span class="cod">// 08b · erro de propósito</span><h2 class="tit enx">E se eu errar?</h2></header>
+  </section>
   <section class="slide" id="status" data-nome="Jogo do status">
     <header class="cab"><span class="cod">// 09 · jogo do status</span><h2 class="tit enx">Qual código a API devolve?</h2></header>
     <div class="cena" id="stC"></div>
@@ -141,6 +160,9 @@
     <figure class="foto zoom" style="margin:0;--d:200"><img src="img/extra.png" alt="" onerror="this.parentElement.classList.add('fallback');this.remove()"></figure>
   </section>
 
+  <section class="slide" id="compl" data-nome="Complete o código">
+    <header class="cab"><span class="cod">// desafio · complete o código</span><h2 class="tit enx">Monte a rota sem olhar!</h2></header>
+  </section>
   <section class="slide" id="final" data-nome="Quiz final">
     <span class="qtag">// QUIZ FINAL · <span id="fN">1</span>/5</span>
     <div class="barra-prog"><i id="fBar"></i></div>
@@ -159,6 +181,7 @@
 <script src="deck/crud.js?v=1"></script>
 <script src="deck/api.js?v=1"></script>
 <script src="deck/apicod.js?v=1"></script>
+<script src="deck/lab.js?v=2"></script>
 <script>document.querySelectorAll("[data-ed]").forEach(s => s.insertAdjacentHTML("beforeend", editor(s.dataset.ed)));</script>
 <script src="deck/deck.js?v=2"></script>
 <script src="deck/comum.js?v=1"></script>
@@ -219,6 +242,10 @@
     $("vR").onclick = e => { e.stopPropagation(); $("vT").value = OK; le(); };
     Deck.on("vivo", { entra() { $("vT").value = OK; le(); } });
   })();
+  depura("lab", junta(C3), [{"nome": "✅ cadastrar \"Duna\"", "pedido": "POST /livros  {\"titulo\": \"Duna\", \"autor\": \"Frank Herbert\", \"ano_publicacao\": 1965}", "passos": [{"l": "def criar_livro", "t": "O Postman mandou um <b>POST /livros<\/b>. O Flask acha a rota e chama a função <code>criar_livro()<\/code>."}, {"l": "data = request.get_json()", "t": "<code>request.get_json()<\/code> abre o envelope: o JSON vira um <b>dicionário<\/b> do Python.", "v": {"data": {"titulo": "Duna", "autor": "Frank Herbert", "ano_publicacao": 1965}}}, {"l": "titulo = data.get('titulo')", "t": "Pegamos cada campo pelo nome. <code>data.get('titulo')<\/code> → \"Duna\".", "v": {"titulo": "Duna"}}, {"l": "autor = data.get('autor')", "t": "Agora o autor.", "v": {"autor": "Frank Herbert"}}, {"l": "ano_publicacao = data.get", "t": "E o ano.", "v": {"ano_publicacao": 1965}}, {"l": "cursor = con.cursor()", "t": "Abrimos o <b>cursor<\/b>: é por ele que mandamos SQL para o Firebird.", "v": {"cursor": "<cursor aberto>"}}, {"l": "SELECT 1 FROM livros", "t": "Antes de gravar, perguntamos ao banco: <b>já existe um livro com esse título?<\/b>", "sql": "SELECT 1 FROM livros WHERE TITULO = 'Duna'"}, {"l": "if cursor.fetchone()", "t": "<code>fetchone()<\/code> veio <b>None<\/b> (vazio): não existe. O <code>if<\/code> é falso e pulamos o return de erro. 👍", "v": {"cursor.fetchone()": null}}, {"l": "cursor.execute(\"INSERT", "t": "Agora sim: o <b>INSERT<\/b>. Os <code>?<\/code> são trocados pelos valores, na ordem.", "sql": "INSERT INTO livros (TITULO, AUTOR, ANO_PUBLICACAO) VALUES ('Duna', 'Frank Herbert', 1965)"}, {"l": "con.commit()", "t": "<code>con.commit()<\/code> <b>confirma<\/b> a gravação. Sem ele, o livro não fica salvo! 💾", "db": {"op": "ins", "l": {"titulo": "Duna", "autor": "Frank Herbert", "ano_publicacao": 1965}}}, {"l": "cursor.close()", "t": "Fechamos o cursor: arrumar a casa.", "v": {"cursor": "<fechado>"}}, {"l": "}), 201", "t": "Devolvemos o JSON com a mensagem e o código <b>201 Created<\/b>.", "fim": {"st": "201 CREATED", "json": {"message": "Livro cadastrado com sucesso!", "livro": {"titulo": "Duna", "autor": "Frank Herbert", "ano_publicacao": 1965}}}}]}, {"nome": "❌ \"Divergente\" de novo", "pedido": "POST /livros  {\"titulo\": \"Divergente\", \"autor\": \"Veronica Roth\", \"ano_publicacao\": 2011}", "passos": [{"l": "def criar_livro", "t": "Outro POST. A mesma função começa do zero: o Flask <b>não lembra<\/b> do pedido anterior."}, {"l": "data = request.get_json()", "t": "Lê o JSON que chegou.", "v": {"data": {"titulo": "Divergente", "autor": "Veronica Roth", "ano_publicacao": 2011}}}, {"l": "titulo = data.get('titulo')", "t": "titulo = \"Divergente\".", "v": {"titulo": "Divergente", "autor": "Veronica Roth", "ano_publicacao": 2011}}, {"l": "cursor = con.cursor()", "t": "Abre o cursor."}, {"l": "SELECT 1 FROM livros", "t": "Pergunta ao banco se \"Divergente\" já existe…", "sql": "SELECT 1 FROM livros WHERE TITULO = 'Divergente'", "db": {"op": "ver", "id": 2}}, {"l": "if cursor.fetchone()", "t": "Veio <b>(1,)<\/b>: o livro 2 já é \"Divergente\"! O <code>if<\/code> é verdadeiro.", "v": {"cursor.fetchone()": [1]}}, {"l": "Livro já cadastrado", "t": "O <code>return<\/code> <b>para a função aqui<\/b>. O INSERT nem roda. Resposta: <b>400<\/b>.", "fim": {"st": "400 BAD REQUEST", "json": {"error": "Livro já cadastrado"}}}]}]);
+  erros("erros", [["esquecer o con.commit()", "cursor.execute(\"INSERT INTO livros ...\", (titulo, autor, ano_publicacao))\n# con.commit()   ⟵\ncursor.close()", "<span class=\"g\">201 CREATED  {\"message\": \"Livro cadastrado com sucesso!\"}<\/span>\n\n<span class=\"y\">GET /livro<\/span> → o \"Duna\" <b>não aparece<\/b> na lista! 😱", "A API até responde 201, mas sem <b>commit<\/b> o Firebird desfaz tudo. Sempre <code>con.commit()<\/code> depois do INSERT."], ["JSON com aspas simples", "# Body no Postman:\n{'titulo': 'Duna'}   ⟵", "400 BAD REQUEST\nFailed to decode JSON object: Expecting property name\nenclosed in double quotes", "JSON <b>só aceita aspas duplas<\/b>: <code>{\"titulo\": \"Duna\"}<\/code>."], ["methods=['GET'] na rota", "@app.route('/livros', methods=['GET'])   ⟵\ndef criar_livro():", "405 METHOD NOT ALLOWED\nThe method is not allowed for the requested URL.", "O Postman mandou <b>POST<\/b>, mas a rota só aceita GET. O método do Postman e o da rota precisam <b>combinar<\/b>."], ["data.get('Titulo') com T maiúsculo", "titulo = data.get('Titulo')   ⟵", "<span class=\"y\">titulo = None<\/span>\nO livro é gravado <b>sem título<\/b>! 😬", "O nome do campo precisa ser <b>igualzinho<\/b> ao do JSON: <code>'titulo'<\/code>, tudo minúsculo."]]);
+  completa("compl", "@app.route('/livros', methods=[⟦0⟧])\ndef criar_livro():\n    data = ⟦1⟧\n    titulo = data.get('titulo')\n    autor = data.get('autor')\n    ano_publicacao = data.get('ano_publicacao')\n    ...\n    cursor.execute(\"INSERT INTO livros (TITULO, AUTOR, ANO_PUBLICACAO) \"\n                   \"VALUES (?, ?, ?)\", (titulo, autor, ano_publicacao))\n    ⟦2⟧\n    cursor.close()\n\n    return jsonify({'message': \"Livro cadastrado com sucesso!\", ...}), ⟦3⟧\n", [[["'GET'", "'POST'", "'PUT'"], 1], [["request.form", "request.get_json()", "request.args"], 1], [["con.commit()", "con.close()", "cursor.fetchone()"], 0], [["200", "201", "404"], 1]]);
+
   postman("sim", ["GET", "POST"], { inicio: 1 });
   quizFinal([["Qual método HTTP cadastra um livro?", ["GET", "POST", "PUT", "DELETE"], 1], ["Como o Flask lê o JSON que chegou?", ["request.form", "request.get_json()", "render_template", "fetchall()"], 1], ["Qual status significa CRIADO?", ["200", "201", "400", "404"], 1], ["Livro já cadastrado devolve…", ["200", "201", "400", "500"], 2], ["Sem con.commit()…", ["o livro é salvo igual", "nada fica salvo", "dá 404", "o Postman trava"], 1]], "Perfeito! Você cadastra livros pela API 🏆");
 </script>
