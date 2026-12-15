@@ -45,7 +45,7 @@ function depura(id, codigo, cenarios) {
       : `<b>Linha ${at + 1}.</b> ${P[i].t}` + (fim ? `<div class="dp-fim s${fim.st[0]}">${fim.st}${fim.html ? `<div class="dp-pg">${fim.html}</div>` : `<pre>${esc(JSON.stringify(fim.json, null, 2))}</pre>`}</div>` : "");
     q(".dp-n").textContent = `${i + 1}/${P.length}`;
     q(".dp-p").textContent = i >= P.length - 1 ? "↺ de novo" : "▶ próxima linha";
-    if (fim && i === P.length - 1) confete(...centro(q(".dp-exp")));
+    if (fim && i === P.length - 1 && fim.st[0] === "2") confete(...centro(q(".dp-exp")));
   };
   sl.querySelectorAll(".dp-cen .btn").forEach(b => b.onclick = e => { e.stopPropagation(); c = +b.dataset.c; i = -1; pinta(); });
   q(".dp-p").onclick = e => { e.stopPropagation(); i = i >= cenarios[c].passos.length - 1 ? -1 : i + 1; pinta(); };
