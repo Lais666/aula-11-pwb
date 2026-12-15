@@ -40,3 +40,5 @@
 .cp-b { display:flex; gap:12px; align-items:center; flex:none }
 .cp-b .btn { padding:10px 18px; font-size:20px }
 .cp-m { font:700 22px var(--txt); min-height:30px }
+.dp-fim.s3 { color:#FFC978 }
+.dp-pg { margin-top:6px; font:500 17px/1.4 var(--txt); color:#E8E8E8 } .dp-pg .ok { color:#7EE2A0 } .dp-pg .er { color:#FF8A8F }

@@ -17,7 +17,7 @@ function depura(id, codigo, cenarios) {
   <div class="dp-nav" data-sem-clique><button class="btn sec dp-a">◀</button><button class="btn dp-p">▶ próxima linha</button><span class="dp-n"></span></div>`);
   const q = s => sl.querySelector(s), linhas = [...sl.querySelectorAll(".dp-l")];
   let c = 0, i = -1;
-  const acha = t => { const k = L.findIndex(x => x.includes(t)); return k < 0 ? 0 : k; };
+  const acha = t => { if (typeof t === "number") return t - 1; const k = L.findIndex(x => x.includes(t)); return k < 0 ? 0 : k; };
   const pinta = () => {
     const C = cenarios[c], P = C.passos;
     sl.querySelectorAll(".dp-cen .btn").forEach((b, k) => b.className = "btn" + (k === c ? "" : " sec"));
@@ -42,7 +42,7 @@ function depura(id, codigo, cenarios) {
     q(".dp-tab").innerHTML = "<tr><th>ID</th><th>TÍTULO</th><th>AUTOR</th><th>ANO</th></tr>" + banco.map(x => `<tr class="${x.id_livro === mexeu ? "mx" : ""}"><td>${x.id_livro}</td><td>${esc(x.titulo)}</td><td>${esc(x.autor)}</td><td>${x.ano_publicacao}</td></tr>`).join("");
     q(".dp-sql").textContent = sql ? "SQL › " + sql : "";
     q(".dp-exp").innerHTML = i < 0 ? "Clique em <b>▶ próxima linha</b>: o Flask vai rodar a rota <b>uma linha por vez</b>, e você vê tudo mudando. 🔍"
-      : `<b>Linha ${at + 1}.</b> ${P[i].t}` + (fim ? `<div class="dp-fim s${fim.st[0]}">${fim.st}<pre>${esc(JSON.stringify(fim.json, null, 2))}</pre></div>` : "");
+      : `<b>Linha ${at + 1}.</b> ${P[i].t}` + (fim ? `<div class="dp-fim s${fim.st[0]}">${fim.st}${fim.html ? `<div class="dp-pg">${fim.html}</div>` : `<pre>${esc(JSON.stringify(fim.json, null, 2))}</pre>`}</div>` : "");
     q(".dp-n").textContent = `${i + 1}/${P.length}`;
     q(".dp-p").textContent = i >= P.length - 1 ? "↺ de novo" : "▶ próxima linha";
     if (fim && i === P.length - 1) confete(...centro(q(".dp-exp")));
